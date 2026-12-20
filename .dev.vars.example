@@ -1,0 +1,10 @@
+# Local secrets for `npm run worker:dev` (Wrangler reads .dev.vars).
+# Copy this file to `.dev.vars` (git-ignored) and fill in what you need.
+
+# Optional: Groq API key for AI-written reports. Without it MathPal
+# automatically uses the built-in rule-based reports.
+GROQ_API_KEY=
+
+# Optional: shared secret for manually calling POST /api/cron/weekly-reports.
+# The scheduled weekly job (Cron Trigger in wrangler.toml) does not need it.
+CRON_SECRET=

@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 font-sans text-slate-800 antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white shadow-card ring-1 ring-slate-900/5;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-100;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn text-brand-700 hover:bg-brand-50;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+  }
+
+  .page-wrap {
+    @apply relative min-h-screen overflow-hidden bg-slate-50;
+  }
+
+  .page-blob {
+    @apply pointer-events-none absolute -z-0 rounded-full blur-3xl;
+  }
+}
+
+/* Accessibility pass (section 13). Reduced motion is handled per-element
+   with Tailwind's motion-reduce: variant instead of a class here, since
+   it should always follow the OS setting. These two are manual
+   preferences (src/lib/a11yPrefs.js) toggled on <html>, because neither
+   OS exposes an equivalent media query. */
+
+.dyslexia-font body,
+.dyslexia-font {
+  /* No bundled OpenDyslexic font file in this environment -- Comic Sans
+     is a commonly cited stand-in with the same "every letter looks
+     different" property that helps avoid b/d/p/q confusion. */
+  font-family: 'OpenDyslexic', 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+}
+
+.high-contrast body {
+  background-color: #000;
+  color: #fff;
+}
+
+.high-contrast .bg-sky-50,
+.high-contrast .bg-slate-50,
+.high-contrast .bg-white,
+.high-contrast [class*='bg-white/'],
+.high-contrast [class*='bg-slate-100'],
+.high-contrast [class*='bg-brand-50'],
+.high-contrast [class*='bg-gradient-to-'] {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+.high-contrast [class*='text-slate-'],
+.high-contrast [class*='text-gray-'],
+.high-contrast [class*='text-brand-'] {
+  color: #fff !important;
+}
+
+.high-contrast .btn-primary,
+.high-contrast [class*='bg-brand-500'],
+.high-contrast [class*='bg-brand-600'],
+.high-contrast .bg-sky-500,
+.high-contrast .bg-sky-400 {
+  background-color: #ffeb3b !important;
+  color: #000 !important;
+}
+
+.high-contrast .border-slate-200,
+.high-contrast [class*='border-slate-'],
+.high-contrast [class*='border-brand-'],
+.high-contrast .border-gray-300 {
+  border-color: #fff !important;
+}
+
+.high-contrast .field {
+  background-color: #000 !important;
+  color: #fff !important;
+}

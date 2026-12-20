@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+.dev.vars
+.wrangler/
+*.log
+.DS_Store
+coverage/
+
+# Local agent/editor runtime hooks (not part of the app)
+.github/modernize/
+.vscode/

@@ -1,0 +1,33 @@
+# MathPal -- Cloudflare Worker + D1 + static assets
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "mathpal"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Built Vite SPA (npm run build writes to ./dist).
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# D1 database. `database_id` is filled in by `npm run cf:setup`
+# (which runs `wrangler d1 create mathpal-db` for you).
+[[d1_databases]]
+binding = "DB"
+database_name = "mathpal-db"
+database_id = "f6129a5a-543a-430d-ac23-ccf5d622b1c9"
+migrations_dir = "migrations"
+
+[vars]
+# Non-secret configuration goes here. Secrets (GROQ_API_KEY, CRON_SECRET)
+# are set with `npx wrangler secret put <NAME>` -- never commit them.
+
+# Weekly AI reports: every Monday at 06:00 UTC.
+[triggers]
+crons = ["0 6 * * 1"]
+
+[observability]
+enabled = true
