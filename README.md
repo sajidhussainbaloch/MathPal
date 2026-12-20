@@ -142,7 +142,7 @@ flowchart LR
     end
 
     subgraph AI["🤖 Optional AI"]
-        Groq["Groq API<br/>llama-3.3-70b"]
+        Groq["Groq API<br/>openai/gpt-oss-120b"]
     end
 
     UI --> Client

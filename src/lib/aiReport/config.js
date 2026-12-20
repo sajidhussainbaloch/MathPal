@@ -11,9 +11,10 @@
  */
 export const AI_REPORT_CONFIG = {
   // Check Groq's current model list (console.groq.com/docs/models)
-  // before relying on this long-term -- Llama 3.3 70B is a reasonable
-  // default for a short structured-JSON report.
-  model: 'llama-3.3-70b-versatile',
+  // before relying on this long-term. GPT-OSS 120B replaced the retired
+  // llama-3.3-70b-versatile model and is a strong default for a short
+  // structured-JSON report.
+  model: 'openai/gpt-oss-120b',
   apiUrl: 'https://api.groq.com/openai/v1/chat/completions',
   maxOutputTokens: 1024,
   // Rate limit: at most this many API calls per student per calendar
