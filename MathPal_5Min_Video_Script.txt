@@ -1,0 +1,93 @@
+MathPal — 5-Minute Narrated Hackathon Video Script
+Voice: en-US-AndrewNeural (male, English)  |  Runtime: 4:59  |  Resolution: 1920x1080
+==============================================================================
+
+[0:00.00 – 0:06.83]  SLIDE 1
+Hi, we're the MathPal team. In the next five minutes, we'll show you how we make maths practice adapt to every child.
+
+[0:06.83 – 0:17.33]  SLIDE 2
+Our video follows the PakAngels guidelines in six sections: the problem, our solution, the technology stack, the high-level diagram, a live demo, and our team's contribution.
+
+[0:17.33 – 0:27.97]  SLIDE 3
+Maths practice is still one-size-fits-all. Struggling learners get questions they aren't ready for. Strong learners repeat what they already know. And adults see marks, not the pattern behind them.
+
+[0:27.97 – 0:37.30]  SLIDE 4
+So we designed MathPal around five principles: adapt to the child, show the work, give instant feedback, make progress visible, and work everywhere, safely.
+
+[0:37.30 – 0:47.03]  SLIDE 5
+MathPal is an adaptive maths trainer for Grades one to six. It picks the right skill, grades every step of the written method, and gives parents and teachers clear next steps.
+
+[0:47.03 – 0:57.27]  SLIDE 6
+The loop is simple. A parent creates an account, adds a learner, and takes a short placement quiz. The child practises, gets feedback, and every answer makes the next question smarter.
+
+[0:57.27 – 1:05.70]  SLIDE 7
+Twenty-four capabilities sit in four layers: the learner experience, the adaptive engine, adult insight, and a secure, reliable platform.
+
+[1:05.70 – 1:14.23]  SLIDE 8
+Parents and teachers log in with email and password. Each child gets an avatar profile and a four-digit PIN, with ownership checks on every request.
+
+[1:14.23 – 1:24.17]  SLIDE 9
+A fifteen-question placement quiz starts at the learner's grade. Quick, correct answers move up; wrong answers move down. At the end, MathPal seeds mastery for each operation.
+
+[1:24.17 – 1:35.27]  SLIDE 10
+Every skill carries a zero-to-one-hundred mastery score, updated with every attempt. A fast correct answer pushes it up. A miss brings it down. At seventy percent, the next skill unlocks.
+
+[1:35.27 – 1:44.87]  SLIDE 11
+The next question comes from a sixty, twenty, ten, ten mix: focus skill, weak or due skills, an easier confidence builder, and a harder stretch.
+
+[1:44.87 – 1:55.03]  SLIDE 12
+Instead of typing one final answer, children fill the sum the way they would on paper, including carries and borrows. Every box is graded, so feedback pinpoints the exact step.
+
+[1:55.03 – 2:05.07]  SLIDE 13
+When an answer is wrong, MathPal instantly shows a step-by-step worked solution for that exact question. There is no AI call and no waiting; it is deterministic and always correct.
+
+[2:05.07 – 2:17.93]  SLIDE 14
+The curriculum engine is plug-in. One registry entry adds a generator, input layout, grading and explanation. Addition, subtraction and multiplication are live; eleven more generators are built and gated for rollout.
+
+[2:17.93 – 2:26.43]  SLIDE 15
+Short streaks, stars for accuracy and eight achievement badges keep learners coming back, while Web Audio chimes celebrate correct answers and level-ups.
+
+[2:26.43 – 2:34.47]  SLIDE 16
+Children get a colour-coded mastery map, plain-language strengths and a keep-practising focus, using the same thresholds as the parent reports.
+
+[2:34.47 – 2:44.83]  SLIDE 17
+Parents and teachers see practice time, sessions, mastery by topic, badges and coach reports on one dashboard, and can set difficulty ceiling, session length and sound.
+
+[2:44.83 – 2:55.63]  SLIDE 18
+Coach reports are powered by Groq's Llama model when a key is configured, using anonymised data only. If the API fails or hits its daily limit, a rule-based report fills the same fields.
+
+[2:55.63 – 3:06.57]  SLIDE 19
+Answers queue in IndexedDB when the connection drops, then sync in order when it returns. High-contrast mode, a dyslexia-friendly font and responsive layouts make MathPal usable for everyone.
+
+[3:06.57 – 3:18.07]  SLIDE 20
+MathPal runs as one React single-page app on a single Cloudflare Worker, backed by D1 and optional Groq AI. Wrangler deploys it in one command, with two hundred and twenty-nine passing tests.
+
+[3:18.07 – 3:29.50]  SLIDE 21
+Here is the high-level diagram. The browser talks to one Worker over same-origin APIs. The Worker serves the app, authenticates requests, runs the shared adaptive engine, and reads or writes D1.
+
+[3:29.50 – 3:42.00]  SLIDE 22
+Behind the API are thirteen normalised tables and one view, covering identity, curriculum, learning events, mastery, error patterns, reports and achievements. Twenty-one endpoints power the whole product.
+
+[3:42.00 – 3:54.13]  SLIDE 23
+Security is built in: PBKDF2 password hashing, hashed session tokens in HttpOnly cookies, server-side grading, ownership checks on every route, and no personal data in AI prompts.
+
+[3:54.13 – 4:00.07]  LIVE DEMO — Intro (slide 24)
+Now let's see MathPal live. Open the live link on screen, or scan the QR code to follow along.
+
+[4:00.07 – 4:08.17]  LIVE DEMO — Home
+This is the learner's home. Zoe is in Grade two. We can choose a topic, or pick 'Surprise me' and let MathPal choose the best next skill.
+
+[4:08.17 – 4:21.27]  LIVE DEMO — Practice
+Here is the signature interaction. Zoe fills the units column: six plus three is nine. Next she carries one into the tens: four plus two plus one is seven. Every box is graded, so a missed carry is caught at the exact step.
+
+[4:21.27 – 4:28.87]  LIVE DEMO — Progress
+After practice, the progress map updates with colour-coded mastery tiles, plain-language strengths, and a keep-practising focus.
+
+[4:28.87 – 4:38.17]  LIVE DEMO — Parent dashboard
+The parent dashboard shows practice time, sessions, mastery by topic and the latest coach report, with controls for difficulty, session length and sound.
+
+[4:38.17 – 4:45.40]  LIVE DEMO — QR / call to action
+MathPal is live right now. Scan this QR code to try the placement, adaptive practice and parent dashboard for yourself.
+
+[4:45.40 – 4:59.67]  SLIDE 25
+MathPal was built by four people. Sajid led full-stack and cloud architecture; Asif led AI and adaptive learning; Noman led frontend and learner experience; Zubair led QA and documentation. Thank you — and questions?
